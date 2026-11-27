@@ -17,7 +17,7 @@ El integrador debe indicar quién asume cada número antes de repartir el trabaj
 | Compañero 5 | `grafico_horizonte.c` | Mostrar el perfil del horizonte en pantalla | `pruebas/ejemplo_grafico_horizonte.c` |
 | Compañero 6 | `archivos.c` | Guardar y cargar los edificios en un archivo de texto | `pruebas/ejemplo_archivos.c` |
 
-El **integrador** mantiene `main.c`, `entrada.c`, `entrada.h`, `ciudad.h`, `comun.c` y coordina las pruebas y la unión del trabajo.
+El **integrador** mantiene `main.c`, `entrada.c`, `entrada.h`, `ciudad.h`, `comun.c`, `ventana.c` y `ventana.h`, y coordina las pruebas y la unión del trabajo.
 
 ## 2. Empieza por aquí
 
@@ -51,23 +51,25 @@ Necesitas un compilador de C con soporte C11. Los comandos se verificaron con **
 En la terminal **MSYS2 UCRT64**, escribe `cd `, arrastra la carpeta clonada a la terminal y pulsa Enter. Debes quedar en la carpeta que contiene este `README.md` y `main.c`. Usa `pwd` para ver dónde estás y `gcc --version` para comprobar el compilador.
 
 ```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic -Werror main.c entrada.c comun.c gestion.c horizonte.c medidas.c grafico_edificios.c grafico_horizonte.c archivos.c -o ciudad.exe
-./ciudad.exe
+gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -DSDL_MAIN_HANDLED -I terceros/SDL2_bgi-3.0.4/src -I terceros/SDL2_bgi-3.0.4/include -I terceros/SDL2-2.32.10/x86_64-w64-mingw32/include main.c entrada.c comun.c gestion.c horizonte.c medidas.c grafico_edificios.c grafico_horizonte.c archivos.c ventana.c terceros/SDL2_bgi-3.0.4/bin/MSYS2/SDL2_bgi.dll terceros/SDL2-2.32.10/x86_64-w64-mingw32/lib/libSDL2.dll.a -o ciudad.exe
+./iniciar.bat
 ```
 
-**Ejecuta la segunda línea solo si la compilación termina sin errores.** Si falla, un `.exe` anterior podría seguir en la carpeta y mostrar resultados antiguos. Si `gcc` no se reconoce, pide al integrador ayuda con la instalación antes de continuar.
+**Ejecuta la segunda línea solo si la compilación termina sin errores.** Si falla, un `.exe` anterior podría seguir en la carpeta y mostrar resultados antiguos. `iniciar.bat` agrega las DLL de `terceros/` al PATH solo mientras dura esa sesión y luego abre el programa; así evitas el error «SDL2.dll not found». Si `gcc` no se reconoce, pide al integrador ayuda con la instalación antes de continuar.
 
 Por ahora el menú informa que las operaciones están pendientes. Cuando se implementen gestión y cálculos, cada cambio actualizará horizonte y medidas. Para conservar una ciudad se usará la opción de guardar.
 
-**Si trabajas con otro IDE:** crea un proyecto de consola en **C**, activa C11 y agrega los nueve archivos `.c` del comando anterior. Los `.h` son cabeceras compartidas. `proto.dev` es un proyecto local de Dev-C++ que actualmente no lista archivos fuente; para Code::Blocks usa `base-equipo-ciudad.cbp`. No agregues todos los `.c` de `pruebas/` al programa: varios tienen su propio `main` y otros simulan funciones.
+**Si trabajas con otro IDE:** crea un proyecto de consola en **C**, activa C11 y agrega los diez archivos `.c` del comando anterior, más las opciones `-DSDL_MAIN_HANDLED`, los `-I` y las dos bibliotecas que aparecen ahí. Los `.h` son cabeceras compartidas. `proto.dev` es un proyecto local de Dev-C++ que actualmente no lista archivos fuente; para Code::Blocks usa `base-equipo-ciudad.cbp`. No agregues todos los `.c` de `pruebas/` al programa: varios tienen su propio `main` y otros simulan funciones.
 
 ## 4. Acuerdo sobre los gráficos
 
 Se mostrarán dos vistas sucesivas: primero edificios; al terminar esa vista, horizonte si está disponible. Cada función debe devolver el control al programa. No se generarán archivos SVG.
 
-**La biblioteca todavía necesita confirmación del profesor.** `graphics.h` es una candidata. El integrador y los compañeros 4 y 5 deben acordar biblioteca, versión, instalación, escala y cierre de las ventanas antes de incorporarla. Mientras tanto pueden preparar los datos de prueba, los ejes y el diseño del dibujo.
+**Biblioteca elegida: `graphics.h` mediante SDL_bgi 3.0.4 + SDL2 2.32.10.** Las dos bibliotecas ya están dentro de `terceros/`: no hay que instalar nada en el sistema ni tocar la configuración global. Los módulos `grafico_edificios.c` y `grafico_horizonte.c` ya la usan; la ventana fija, la escala proporcional, los ejes con marcas y la espera de tecla o cierre están en `ventana.c` / `ventana.h`, que mantiene el integrador.
 
-La base actual compila sin biblioteca gráfica. Cuando se incorpore una, el integrador actualizará los comandos y las instrucciones de instalación para todos.
+Los compañeros 4 y 5 revisan sus dibujos: antes de cambiar escala, colores o títulos, acuérdenlo con el integrador y con el otro responsable. En cada eje, una misma distancia debe representar siempre la misma cantidad de unidades en las dos vistas, y el usuario debe poder cerrar cualquier vista para seguir usando el menú.
+
+Si compilas con Code::Blocks y pulsas F9, el proyecto copia las DLL junto al ejecutable y la ventana debe abrir. Si compilas desde la terminal, usa `iniciar.bat` para ejecutar. La aclaración del profesor menciona «visualización gráfica en consola»: confirma con él si acepta estas ventanas abiertas desde el menú de consola.
 
 ## 5. Qué entregar
 

@@ -32,4 +32,4 @@ Registrar también entrada, horizonte esperado y obtenido, área, perímetro, co
 - Archivo con más de 100 líneas, líneas largas, registro adicional inválido y error de escritura.
 - Ambas representaciones gráficas con escala, ejes y etiquetas, antes y después de cargar.
 
-Los cálculos pueden contrastarse con casos manuales y con el oráculo independiente de la solución de referencia; no copiar resultados sin ejecutarlos. Las vistas gráficas requieren observarlas en pantalla y comprobar visualmente su contenido. La biblioteca concreta todavía está por decidir.
+Los cálculos pueden contrastarse con casos manuales y con el oráculo independiente de la solución de referencia; no copiar resultados sin ejecutarlos. Las vistas gráficas requieren observarlas en pantalla y comprobar visualmente su contenido; se usan `graphics.h` (SDL_bgi + SDL2) con las bibliotecas de `terceros/`.

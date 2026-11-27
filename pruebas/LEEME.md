@@ -40,15 +40,21 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -Werror pruebas/ejemplo_medidas.c medidas.
 
 ### 4. Gráfico de edificios
 
+Abre una ventana con `graphics.h` (SDL_bgi). Las DLL están en `terceros/`; en la terminal MSYS2 ejecuta una vez por sesión:
+
 ```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic -Werror pruebas/ejemplo_grafico_edificios.c grafico_edificios.c -o ejemplo_grafico_edificios.exe
+export PATH="$PWD/terceros/SDL2_bgi-3.0.4/bin/MSYS2:$PWD/terceros/SDL2-2.32.10/x86_64-w64-mingw32/bin:$PATH"
+```
+
+```bash
+gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -DSDL_MAIN_HANDLED -I terceros/SDL2_bgi-3.0.4/src -I terceros/SDL2_bgi-3.0.4/include -I terceros/SDL2-2.32.10/x86_64-w64-mingw32/include pruebas/ejemplo_grafico_edificios.c grafico_edificios.c ventana.c comun.c terceros/SDL2_bgi-3.0.4/bin/MSYS2/SDL2_bgi.dll terceros/SDL2-2.32.10/x86_64-w64-mingw32/lib/libSDL2.dll.a -o ejemplo_grafico_edificios.exe
 ./ejemplo_grafico_edificios.exe
 ```
 
 ### 5. Gráfico del horizonte
 
 ```bash
-gcc -std=c11 -Wall -Wextra -Wpedantic -Werror pruebas/ejemplo_grafico_horizonte.c grafico_horizonte.c -o ejemplo_grafico_horizonte.exe
+gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -DSDL_MAIN_HANDLED -I terceros/SDL2_bgi-3.0.4/src -I terceros/SDL2_bgi-3.0.4/include -I terceros/SDL2-2.32.10/x86_64-w64-mingw32/include pruebas/ejemplo_grafico_horizonte.c grafico_horizonte.c ventana.c comun.c terceros/SDL2_bgi-3.0.4/bin/MSYS2/SDL2_bgi.dll terceros/SDL2-2.32.10/x86_64-w64-mingw32/lib/libSDL2.dll.a -o ejemplo_grafico_horizonte.exe
 ./ejemplo_grafico_horizonte.exe
 ```
 
@@ -59,7 +65,7 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -Werror pruebas/ejemplo_archivos.c archivo
 ./ejemplo_archivos.exe
 ```
 
-**Estos comandos corresponden a la base actual.** Si tu implementación llama a `edificio_valido`, agrega `comun.c` al comando si todavía no está. Si usa `fabs`, incluye `<math.h>`; si tu compilador requiere enlazar la biblioteca matemática, añade `-lm` al final. Los dos comandos gráficos necesitarán las opciones de la biblioteca que apruebe el equipo.
+**Estos comandos corresponden a la base actual.** Si tu implementación llama a `edificio_valido`, agrega `comun.c` al comando si todavía no está. Si usa `fabs`, incluye `<math.h>`; si tu compilador requiere enlazar la biblioteca matemática, añade `-lm` al final. Los dos comandos gráficos ya incluyen las opciones y bibliotecas de `terceros/` (SDL_bgi + SDL2): no les quites esas opciones ni `ventana.c`, o no compilarán.
 
 ## ¿Dónde se cambian los datos temporales?
 
@@ -86,7 +92,7 @@ No combines los ejemplos con `main.c` en una misma compilación: cada uno tiene 
 | `grafico_horizonte.c` | `ejemplo_grafico_horizonte.c` | Tres segmentos, incluido el hueco. Revisar visualmente la vista en pantalla. |
 | `archivos.c` | `ejemplo_archivos.c` | Cargar `ejemplo.txt`, guardar una copia y volver a cargarla. |
 
-La prueba de archivos puede crear o sobrescribir archivos con nombres que empiezan por `pruebas/_salida_`; no guardes allí datos personales. Los ejemplos gráficos ya no piden un archivo de imagen: al implementarlos deberán mostrar una vista y regresar. La biblioteca está pendiente de elección y, una vez seleccionada, hará falta enlazarla para compilar.
+La prueba de archivos puede crear o sobrescribir archivos con nombres que empiezan por `pruebas/_salida_`; no guardes allí datos personales. Los ejemplos gráficos ya no piden un archivo de imagen: muestran una ventana con `graphics.h` y regresan al programa; las bibliotecas viven en `terceros/`.
 
 En las pruebas gráficas, el código de salida `1` indica función pendiente o error. El código `2` indica que la función regresó pero **falta la revisión visual**: comprobar rectángulos, perfil, huecos, ejes, escala y etiquetas. Es deliberado que la prueba no marque como aprobado un dibujo que no puede inspeccionar por sí sola.
 

@@ -17,6 +17,8 @@ También puedes hacer doble clic en el `.cbp` si Windows lo tiene asociado a Cod
 
 El proyecto está configurado como aplicación de consola en C, con C11 y advertencias estrictas. **Debug** incluye información para depurar; **Release** activa optimizaciones. Los ejecutables se crean en `bin/Debug/ciudad.exe` y `bin/Release/ciudad.exe`, respectivamente, y los objetos en `obj/`. Esas carpetas están ignoradas por Git.
 
+El proyecto ya lleva las opciones de compilación y enlace de `graphics.h` (SDL_bgi + SDL2, incluidas en `terceros/`). Después de cada compilación, un paso posterior copia `SDL2_bgi.dll` y `SDL2.dll` junto al ejecutable; por eso F9 debe funcionar sin configurar nada más. Si al ejecutar aparece «SDL2.dll not found», vuelve a pulsar **Build** para que se copien las DLL, o usa `iniciar.bat` desde la terminal.
+
 El directorio de ejecución es la raíz del proyecto. Así, rutas como `pruebas/ejemplo.txt` se interpretan desde la misma carpeta que al ejecutar los comandos del README.
 
 ### Si no encuentra el compilador
@@ -59,4 +61,4 @@ Esta preferencia de GitHub Desktop es local: cada compañero debe configurarla e
 
 Comparte `base-equipo-ciudad.cbp` junto con los fuentes. Los archivos de sesión `.layout`, los objetos y los ejecutables se ignoran. Los ejemplos de `pruebas/` se compilan aparte como indica [su guía](../pruebas/LEEME.md): no los añadas al ejecutable principal, porque contienen otros `main` o funciones simuladas.
 
-La biblioteca gráfica sigue pendiente de aprobación. Cuando se elija, el integrador actualizará el proyecto con sus opciones de compilación y enlace.
+La biblioteca gráfica ya está elegida e incorporada: `graphics.h` con SDL_bgi 3.0.4 y SDL2 2.32.10 en `terceros/`. El integrador mantiene `ventana.c` y las opciones del `.cbp`; cualquier cambio de escala o dibujo se acuerda con los responsables de los dos gráficos.
