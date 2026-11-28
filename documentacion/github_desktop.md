@@ -13,7 +13,7 @@ Antes de enviar el enlace al equipo:
 3. Pulsa **Push origin** para enviar los commits. Si Desktop aún muestra **Publish repository**, completa ese paso y comprueba la dirección resultante.
 4. Abre **Repository → View on GitHub** y comprueba que se vea el README actualizado.
 5. En GitHub, entra en **Settings → Collaborators** (el nombre puede variar según el tipo de cuenta), invita a tus compañeros y pídeles aceptar la invitación.
-6. Indica quién hará cada módulo y qué compilador usarán. La biblioteca gráfica (`graphics.h` con SDL_bgi + SDL2) ya está incluida en `terceros/`: reparte sus comandos y recuerda que los gráficos abren ventanas.
+6. Indica quién hará cada módulo y qué compilador usarán. Comunica la biblioteca gráfica cuando esté aprobada.
 
 ## 2. Descargar tu copia — cada compañero
 

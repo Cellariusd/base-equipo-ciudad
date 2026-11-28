@@ -50,15 +50,15 @@ Usa el formato del compañero 2: los huecos ya aparecen como segmentos de altura
 
 **Objetivo:** `graficar_edificios(const Ciudad *ciudad)` muestra una vista con cada edificio como rectángulo, incluso si está superpuesto. Debe identificar la vista e incluir ejes X/Y, marcas, valores legibles y escala proporcional. Ciudad vacía: `ESTADO_VACIO`. No modifica la ciudad y no recibe una ruta de imagen.
 
-La biblioteca ya está elegida: `graphics.h` con SDL_bgi 3.0.4 + SDL2 2.32.10 en `terceros/`. La ventana, la escala y los ejes están en `ventana.c` / `ventana.h` (integrador): revisa ese archivo antes de cambiar nada y acuérdalo con el compañero 5. Fallo de apertura o dibujo: `ESTADO_GRAFICO`; después de mostrar y regresar: `ESTADO_OK`. Probar con `pruebas/ejemplo_grafico_edificios.c` (comando en `pruebas/LEEME.md`) y revisar la ventana visualmente.
+Los dos módulos usarán `graphics.h`. El responsable coordinará con el integrador y el compañero 5 cómo abrir, mostrar y cerrar la vista sin cerrar el programa. Si se detecta un fallo de apertura o dibujo, devolver `ESTADO_GRAFICO`; después de mostrar y regresar, `ESTADO_OK`. Probar con `pruebas/ejemplo_grafico_edificios.c` y revisar la ventana visualmente.
 
-Al revisar o cambiar las ventanas, acuerden tamaño, márgenes, escala por eje, colores y forma de cierre. En cada eje, una misma distancia debe representar siempre la misma cantidad de unidades. Mantengan el mismo criterio entre ambas vistas. El menú mostrará primero edificios y después horizonte; cerrar la primera vista debe permitir continuar a la siguiente.
+Antes de programar las ventanas, acuerden tamaño, márgenes, escala por eje, colores y forma de cierre. En cada eje, una misma distancia debe representar siempre la misma cantidad de unidades. Mantengan el mismo criterio entre ambas vistas. El menú mostrará primero edificios y después horizonte; cerrar la primera vista debe permitir continuar a la siguiente.
 
 ## Compañero 5 — `grafico_horizonte.c`
 
 **Objetivo:** `graficar_horizonte(const Horizonte *horizonte)` recibe segmentos ya calculados y muestra una vista independiente con cambios verticales, tramos horizontales, espacios vacíos, ejes X/Y, marcas y escala proporcional. Horizonte vacío: `ESTADO_VACIO`; fallo gráfico detectable: `ESTADO_GRAFICO`. Tras mostrar la vista, debe devolver el control al programa. No modifica el horizonte ni recibe una ruta.
 
-No necesita que el compañero 2 haya terminado: `pruebas/ejemplo_grafico_horizonte.c` suministra segmentos preparados a mano. La implementación con `graphics.h` ya está en la base; el integrador revisa visualmente la vista y coordina escalas con el compañero 4. Los comandos de compilación están en `pruebas/LEEME.md` e incluyen las bibliotecas de `terceros/`.
+No necesita que el compañero 2 haya terminado: `pruebas/ejemplo_grafico_horizonte.c` suministra segmentos preparados a mano. El integrador revisará visualmente la vista, coordinará escalas con el compañero 4 y documentará los resultados. La biblioteca y su configuración aún no están aprobadas ni implementadas en esta base.
 
 ## Compañero 6 — `archivos.c`
 

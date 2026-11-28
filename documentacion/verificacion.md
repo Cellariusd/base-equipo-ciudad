@@ -81,17 +81,3 @@ Se agregó `base-equipo-ciudad.cbp` con los nueve fuentes del programa y las dos
 | I01 | Integración completa | Menú y seis módulos terminados | Compilación, cálculos, archivos y gráficos correctos | Módulos aún pendientes | Pendiente |
 
 Al integrar, sustituir las filas agrupadas por resultados individuales reales y agregar fecha, datos, evidencia y diferencias/correcciones cuando corresponda. No declarar aprobaciones anticipadas.
-
-## Incorporación de graphics.h — 26 de noviembre de 2026
-
-Se eligió `graphics.h` mediante **SDL_bgi 3.0.4 + SDL2 2.32.10**, copiadas a `terceros/` con sus licencias; no se instaló nada en el sistema. Se añadieron `ventana.c` / `ventana.h` (ventana de 1100x700 reutilizable, escala proporcional, ejes con marcas, espera de tecla o cierre) y se implementaron `grafico_edificios.c` y `grafico_horizonte.c` sobre esos acuerdos, respetando los contratos de `ciudad.h`. El `.cbp` quedó con `-DSDL_MAIN_HANDLED`, los directorios de `terceros/`, el enlace de ambas bibliotecas y un paso posterior que copia las DLL junto al ejecutable.
-
-| Comprobación ejecutada | Resultado obtenido |
-|---|---|
-| Programa completo y ejemplos gráficos con GCC 14.2.0 y `-std=c11 -Wall -Wextra -Wpedantic -Werror` | Compilaron sin errores ni advertencias. |
-| `ejemplo_grafico_edificios.exe` con `(0,2,2)` y `(4,5,3)` | Ventana «Edificios - graphics.h»: título, ejes X/Y, marcas y valores 0–5 y 0–3, contornos E1 y E2 con escala proporcional. La X cerró la ventana y devolvió el control (código 2: revisión visual completada por el integrador). |
-| `ejemplo_grafico_horizonte.exe` con `(0,2,2)`, `(2,4,0)`, `(4,5,3)` | Ventana «Horizonte - graphics.h»: perfil cerrado en rojo, hueco al eje X entre 2 y 4, ejes, marcas y nota inferior. Cierre con X y regreso correctos (código 2). |
-| `pruebas_entrada.exe` | 13 comprobaciones correctas; 0 fallos (sin cambios en la entrada). |
-| `pruebas_menu.exe` con `verificar_menu.py` | Correcto; sigue usando dobles, no dibuja ventanas reales. |
-
-Pendiente: abrir las dos vistas desde el menú con datos reales (requiere `gestion.c` y `archivos.c`), ejecutar G01 con la ciudad oficial, confirmar con el profesor que «visualización gráfica en consola» acepta ventanas abiertas desde el menú, y probar F9 y `iniciar.bat` en computadoras de los compañeros. El PNG temporal de cada captura se borró; las evidencias definitivas se guardarán en `evidencias/` al empaquetar el ZIP.
