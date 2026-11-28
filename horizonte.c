@@ -37,7 +37,77 @@
  * Al inicio veras PENDIENTE. Luego prueba superposiciones, edificios ocultos,
  * duplicados y extremos iguales. Mas casos en pruebas/casos.md.
  */
+ static void ordenar_puntos(int arr[], int n){
+     for (int i = 0; i < n-1; i++){
+      for (int i=0; i < n-i-1; j++){
+        if(arr[j]> arr[j+1]){
+            int temp = arr[j];
+            arr[j] = arr[j+1];
+            arr[j+1] = temp;
+        }
+      }
+   }
+ }
+
+
+
 Estado calcular_horizonte(const Ciudad *ciudad, Horizonte *resultado) {
-    (void)ciudad; (void)resultado;
-    return ESTADO_PENDIENTE;
+
+    if (ciudad == NULL || resultado == NULL){
+        return ESTADO_ERROR;
+    }
+
+    if (ciudad -> cantidad <= 0){
+        resultado -> cantidad = 0;
+        return ESTADO_VACIO;
+    }
+
+    int puntos[MAX_EDIFICIOS * 2];
+    int total_puntos = 0;
+
+    for (int i=0; i < ciudad -> cantidad; i++){
+        puntos[total_puntos++] = ciudad -> edificios[i].xi;
+        puntos[total_puntos++] = ciudad -> edificios[i].xf;
+    }
+
+    ordenar_puntos(puntos, total_puntos);
+
+    int unicos[MAX_EDIFICIOS * 2];
+    int m = 0;
+    for (int i = 0; i < total_puntos; i++) {
+        if (i == 0 || puntos[i] != puntos[i - 1]) {
+            unicos[m++] = puntos[i];
+        }
+    }
+
+
+    int n_tramos = 0;
+
+    for (int k = 0; k < m - 1; k++) {
+        int inicio = unicos[k];
+        int fin = unicos[k + 1];
+        int max_h = 0;
+
+        for (int i = 0; i < ciudad->cantidad; i++) {
+            if (ciudad->edificios[i].xi <= inicio && ciudad->edificios[i].xf >= fin) {
+                if (ciudad->edificios[i].h > max_h) {
+                    max_h = ciudad->edificios[i].h;
+                }
+            }
+        }
+
+
+        if (n_tramos > 0 && resultado->tramos[n_tramos - 1].h == max_h) {
+            resultado->tramos[n_tramos - 1].xf = fin;
+        } else {
+            resultado->tramos[n_tramos].xi = inicio;
+            resultado->tramos[n_tramos].xf = fin;
+            resultado->tramos[n_tramos].h = max_h;
+            n_tramos++;
+        }
+    }
+
+    resultado->cantidad = n_tramos;
+    return ESTADO_OK;
+
 }
