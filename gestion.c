@@ -32,7 +32,7 @@
  * En las tres primeras funciones devuelve ESTADO_OK cuando completes la tarea,
  * ESTADO_INVALIDO si fallan los datos o el indice, o ESTADO_CAPACIDAD si ya
  * no caben mas edificios. No cambies nombres ni parametros sin coordinar.
- * El cuerpo actual es provisional: todavia devuelve ESTADO_PENDIENTE.
+ * Los cuatro cuerpos ya estan implementados.
  *
  * Para comenzar puedes probar SIN usar el menu ni esperar a tus companeros:
  * abre pruebas/ejemplo_gestion.c. Primero intentara registrar (0,4,3): debe
@@ -46,21 +46,55 @@
  */
 /* Recibe la ciudad a modificar y los datos del edificio nuevo. */
 Estado registrar_edificio(Ciudad *ciudad, Edificio edificio) {
-    (void)ciudad; (void)edificio;
-    return ESTADO_PENDIENTE;
+    if (!edificio_valido(edificio)) {
+        return ESTADO_INVALIDO;
+    }
+    if (ciudad->cantidad >= MAX_EDIFICIOS) {
+        return ESTADO_CAPACIDAD;
+    }
+    ciudad->edificios[ciudad->cantidad] = edificio;
+    ciudad->cantidad++;
+
+    return ESTADO_OK;
 }
 /* Sustituye los datos de la posicion indicada solo si todo es valido. */
 Estado modificar_edificio(Ciudad *ciudad, int indice, Edificio edificio) {
-    (void)ciudad; (void)indice; (void)edificio;
-    return ESTADO_PENDIENTE;
+    if (!edificio_valido(edificio)) {
+        return ESTADO_INVALIDO;
+    }
+    if (indice < 0 || indice >= ciudad->cantidad) {
+        return ESTADO_INVALIDO;
+    }
+    ciudad->edificios[indice] = edificio;
+    return ESTADO_OK;
 }
 /* El indice comienza en 0; despues de eliminar no debe quedar un hueco. */
 Estado eliminar_edificio(Ciudad *ciudad, int indice) {
-    (void)ciudad; (void)indice;
-    return ESTADO_PENDIENTE;
+    int i;
+
+    if (indice < 0 || indice >= ciudad->cantidad) {
+        return ESTADO_INVALIDO;
+    }
+    for (i = indice; i + 1 < ciudad->cantidad; i++) {
+        ciudad->edificios[i] = ciudad->edificios[i + 1];
+    }
+    ciudad->cantidad--;
+
+    return ESTADO_OK;
 }
 /* Solo muestra los edificios; const indica que no debe modificarlos. */
 void listar_edificios(const Ciudad *ciudad) {
-    (void)ciudad;
-    puts("Listado pendiente de implementar.");
+    int i;
+
+    if (ciudad->cantidad == 0) {
+        printf("No hay edificios colocados\n");
+        return;
+    }
+    for (i = 0; i < ciudad->cantidad; i++) {
+        printf("Edificio %d: xi=%.2f, xf=%.2f, altura=%.2f\n",
+               i + 1,
+               ciudad->edificios[i].xi,
+               ciudad->edificios[i].xf,
+               ciudad->edificios[i].altura);
+    }
 }
